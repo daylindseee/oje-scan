@@ -1,0 +1,33 @@
+name: OJEScan
+options:
+  bundleIdPrefix: com.oje
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  OJEScan:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: OJE Scan
+        CFBundleShortVersionString: "0.3"
+        CFBundleVersion: "1"
+        NSCameraUsageDescription: 방 스캔에 카메라와 LiDAR를 사용합니다
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arkit]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oje.scan
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+schemes:
+  OJEScan:
+    build:
+      targets:
+        OJEScan: all
